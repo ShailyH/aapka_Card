@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Prabal Pratap Singh — Aapka</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;font-family:'DM Sans',-apple-system,sans-serif;background:#f0f4f0}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;padding:24px 16px 40px}
+
+  /* Background texture */
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(10,92,63,0.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(10,92,63,0.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+  .wrapper{position:relative;z-index:1;width:100%;max-width:600px;display:flex;flex-direction:column;align-items:center;gap:0}
+
+  /* Top badge */
+  .scan-badge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #d8ead2;border-radius:100px;padding:7px 16px;font-size:12px;color:#3a7a5a;font-weight:500;letter-spacing:0.2px;margin-bottom:20px;box-shadow:0 2px 10px rgba(10,92,63,0.08);animation:fadeDown 0.5s ease both}
+  .scan-badge .dot{width:7px;height:7px;border-radius:50%;background:#1fc87c;box-shadow:0 0 0 2px rgba(31,200,124,0.3);animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(31,200,124,0.3)}50%{box-shadow:0 0 0 5px rgba(31,200,124,0.15)}}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Header */
+  .header{text-align:center;margin-bottom:22px;animation:fadeDown 0.5s 0.1s ease both}
+  .header-name{font-family:'DM Serif Display',serif;font-size:22px;color:#1a1a1a;margin-bottom:3px}
+  .header-co{font-size:12px;color:#888;letter-spacing:0.5px}
+
+  .hint{font-size:11px;color:#aaa;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:6px;animation:fadeDown 0.5s 0.2s ease both}
+  .hint svg{width:13px;height:13px;stroke:#bbb;fill:none;stroke-width:1.8;stroke-linecap:round;animation:rotateHint 3s infinite ease-in-out}
+  @keyframes rotateHint{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(180deg)}}
+
+  /* Card */
+  .card-scene{width:min(560px,94vw);height:min(310px,52vw);perspective:1200px;cursor:pointer;animation:fadeDown 0.6s 0.25s ease both}
+  .card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.7s cubic-bezier(0.4,0.2,0.2,1)}
+  .card-scene.flipped .card-inner{transform:rotateY(180deg)}
+  .card-face{position:absolute;width:100%;height:100%;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+
+  .card-front{background:#0A5C3F;box-shadow:0 24px 60px rgba(10,92,63,0.35),0 4px 16px rgba(10,92,63,0.2)}
+  .card-back{background:#fff;border:1px solid #e0e0e0;transform:rotateY(180deg);box-shadow:0 24px 60px rgba(0,0,0,0.12)}
+
+  .front-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0A5C3F 0%,#0d6e49 60%,#12895c 100%)}
+  .front-circles{position:absolute;top:-70px;right:-70px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,0.06)}
+  .front-circles::after{content:'';position:absolute;inset:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.05)}
+  .front-circles::before{content:'';position:absolute;inset:80px;border-radius:50%;border:1px solid rgba(255,255,255,0.04)}
+
+  .front-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4%,32px) clamp(20px,5%,40px)}
+  .front-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .brand-row{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-icon svg{width:22px;height:22px}
+  .brand-name{font-size:clamp(18px,4vw,24px);font-weight:700;color:#fff;letter-spacing:2px}
+  .brand-tagline{font-size:clamp(9px,1.8vw,11px);color:rgba(255,255,255,0.55);letter-spacing:0.5px;margin-top:1px}
+  .award-chip{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:5px 10px;text-align:right;flex-shrink:0}
+  .aw-top{font-size:9px;color:rgba(255,255,255,0.55);letter-spacing:0.5px;display:block}
+  .aw-bot{font-size:10px;color:#fff;font-weight:600;display:block}
+  .front-divider{height:1px;background:rgba(255,255,255,0.1);margin-bottom:12px}
+  .person-name{font-size:clamp(16px,3.5vw,21px);font-weight:700;color:#fff;letter-spacing:0.3px;margin-bottom:3px}
+  .person-role{font-size:clamp(9px,1.8vw,11px);color:rgba(255,255,255,0.55);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ci{display:flex;align-items:center;gap:6px;font-size:clamp(9px,1.9vw,11px);color:rgba(255,255,255,0.8)}
+  .ci svg{width:13px;height:13px;stroke:rgba(255,255,255,0.45);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .accent-bar{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#1fc87c,#0e9e68,#087049)}
+
+  .back-content{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3.5%,26px) clamp(18px,4.5%,32px)}
+  .back-top{display:flex;align-items:center;justify-content:space-between}
+  .back-brand{display:flex;align-items:center;gap:8px}
+  .back-icon{width:36px;height:36px;border-radius:9px;background:#0A5C3F;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .back-icon svg{width:20px;height:20px}
+  .back-name{font-size:clamp(17px,3.5vw,22px);font-weight:700;color:#0A5C3F;letter-spacing:1.5px}
+  .back-sub{font-size:9px;color:#999;margin-top:1px}
+  .stats-row{display:flex;gap:10px}
+  .stat-box{text-align:center;padding:5px 10px;border-radius:8px;background:#f0faf5;border:1px solid #c6e9d8}
+  .stat-n{font-size:clamp(13px,2.5vw,17px);font-weight:800;color:#0A5C3F}
+  .stat-l{font-size:8px;color:#4a9e78;letter-spacing:0.5px;text-transform:uppercase}
+  .mission{font-size:clamp(9px,1.8vw,11px);color:#555;line-height:1.65;padding:8px 12px;background:#f8fdf9;border-left:3px solid #0e9e68;border-radius:0 6px 6px 0}
+  .pills{display:flex;flex-wrap:wrap;gap:5px}
+  .pill{font-size:clamp(8px,1.6vw,10px);background:#E1F5EE;color:#0F6E56;border-radius:20px;padding:3px 9px;font-weight:600}
+  .back-footer{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid #eee;padding-top:10px}
+  .footer-links{display:flex;flex-direction:column;gap:5px}
+  .fl{display:flex;align-items:center;gap:6px;font-size:clamp(9px,1.8vw,11px);color:#444;text-decoration:none}
+  .fl svg{width:12px;height:12px;stroke:#0A5C3F;fill:none;stroke-width:1.8;stroke-linecap:round;flex-shrink:0}
+  .app-badge{display:flex;align-items:center;gap:5px;background:#0A5C3F;color:#fff;border-radius:8px;padding:8px 12px;font-size:10px;font-weight:600;letter-spacing:0.3px;text-decoration:none;transition:opacity 0.2s}
+  .app-badge:hover{opacity:0.85}
+  .app-badge svg{width:14px;height:14px;fill:#fff}
+
+  /* Buttons row */
+  .btns-row{display:flex;gap:10px;margin-top:20px;animation:fadeUp 0.6s 0.4s ease both;flex-wrap:wrap;justify-content:center}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  .flip-btn{background:#fff;border:1.5px solid #d0d0d0;border-radius:10px;padding:10px 20px;font-size:12px;color:#555;cursor:pointer;letter-spacing:0.5px;display:flex;align-items:center;gap:8px;transition:all 0.2s;font-family:inherit;font-weight:500}
+  .flip-btn:hover{border-color:#0A5C3F;color:#0A5C3F;box-shadow:0 4px 14px rgba(10,92,63,0.12)}
+  .flip-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+  .save-btn{background:#0A5C3F;border:1.5px solid #0A5C3F;border-radius:10px;padding:10px 22px;font-size:12px;color:#fff;cursor:pointer;letter-spacing:0.5px;display:flex;align-items:center;gap:8px;transition:all 0.2s;font-family:inherit;font-weight:600;text-decoration:none}
+  .save-btn:hover{background:#0d6e49;box-shadow:0 4px 18px rgba(10,92,63,0.3)}
+  .save-btn svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+  /* Download section */
+  .download-section{margin-top:28px;width:100%;background:#fff;border-radius:18px;border:1px solid #e4ede8;padding:24px;box-shadow:0 4px 20px rgba(10,92,63,0.07);animation:fadeUp 0.6s 0.5s ease both}
+  .dl-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .dl-icon{width:36px;height:36px;border-radius:9px;background:#f0faf5;border:1px solid #c6e9d8;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .dl-icon svg{width:18px;height:18px;stroke:#0A5C3F;fill:none;stroke-width:1.8;stroke-linecap:round}
+  .dl-title{font-size:15px;font-weight:700;color:#1a1a1a}
+  .dl-sub{font-size:12px;color:#888;margin-top:2px}
+  .dl-desc{font-size:12px;color:#666;line-height:1.6;margin-bottom:18px;margin-top:10px}
+  .dl-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+  .dl-step{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:#555}
+  .step-num{width:20px;height:20px;border-radius:50%;background:#0A5C3F;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+  .dl-btn{width:100%;background:#0A5C3F;color:#fff;border:none;border-radius:12px;padding:14px 20px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.2s;letter-spacing:0.3px;text-decoration:none}
+  .dl-btn:hover{background:#0d6e49;box-shadow:0 6px 24px rgba(10,92,63,0.3);transform:translateY(-1px)}
+  .dl-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+  .dl-note{font-size:10px;color:#aaa;text-align:center;margin-top:10px;line-height:1.5}
+
+  /* vCard format */
+  .alt-dl{display:flex;gap:8px;margin-top:10px}
+  .alt-btn{flex:1;background:#f8fdf9;border:1.5px solid #c6e9d8;color:#0A5C3F;border-radius:10px;padding:10px;font-size:11px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;text-decoration:none}
+  .alt-btn:hover{background:#e8f7f0;border-color:#0A5C3F}
+  .alt-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+  .page-footer{margin-top:28px;font-size:11px;color:#bbb;letter-spacing:0.3px;text-align:center;animation:fadeUp 0.5s 0.6s ease both}
+  .page-footer a{color:#0e9e68;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="scan-badge">
+    <span class="dot"></span>
+    Scanned at Exhibition
+  </div>
+
+  <div class="header">
+    <div class="header-name">Prabal Pratap Singh</div>
+    <div class="header-co">Founder &amp; CEO, Aapka</div>
+  </div>
+
+  <div class="hint">
+    <svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg>
+    Tap card to flip
+  </div>
+
+  <div class="card-scene" id="card" onclick="this.classList.toggle('flipped')">
+    <div class="card-inner">
+      <div class="card-face card-front">
+        <div class="front-bg"></div>
+        <div class="front-circles"></div>
+        <div class="front-content">
+          <div class="front-top">
+            <div class="brand-row">
+              <div class="brand-icon">
+                <svg viewBox="0 0 22 22" fill="none">
+                  <circle cx="11" cy="11" r="9" stroke="white" stroke-width="1.5"/>
+                  <path d="M11 6v5l3 2" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M7 16.5c1 1.2 2.4 2 4 2s3-.8 4-2" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <div class="brand-name">aapka</div>
+                <div class="brand-tagline">India's Healthcare Companion</div>
+              </div>
+            </div>
+            <div class="award-chip">
+              <span class="aw-top">★ Swati Rai Award</span>
+              <span class="aw-bot">Sankalp Bharat · ₹10L</span>
+            </div>
+          </div>
+          <div>
+            <div class="front-divider"></div>
+            <div class="person-name">Prabal Pratap Singh</div>
+            <div class="person-role">Founder &amp; CEO</div>
+            <div class="contact-grid">
+              <div class="ci">
+                <svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 5l6 4 6-4"/></svg>
+                Info@Aapka.co.in
+              </div>
+              <div class="ci">
+                <svg viewBox="0 0 16 16"><path d="M3 2.5a1 1 0 011-1h1.5a1 1 0 011 1v1a1 1 0 01-1 1H5A8 8 0 0011.5 11h1a1 1 0 011 1V13.5a1 1 0 01-1 1H11C6 14.5 2 10.5 2 5.5v-1a1 1 0 011-1z"/></svg>
+                +91 96670 33044
+              </div>
+              <div class="ci">
+                <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c-2 2-2.5 3.5-2.5 6S6 12 8 14M8 2c2 2 2.5 3.5 2.5 6S10 12 8 14"/></svg>
+                www.aapka.co.in
+              </div>
+              <div class="ci">
+                <svg viewBox="0 0 16 16"><path d="M8 2a4 4 0 00-4 4c0 3 4 8 4 8s4-5 4-8a4 4 0 00-4-4z"/><circle cx="8" cy="6" r="1.5"/></svg>
+                New Delhi, India
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accent-bar"></div>
+      </div>
+
+      <div class="card-face card-back">
+        <div class="back-content">
+          <div class="back-top">
+            <div class="back-brand">
+              <div class="back-icon">
+                <svg viewBox="0 0 22 22" fill="none">
+                  <circle cx="11" cy="11" r="9" stroke="white" stroke-width="1.5"/>
+                  <path d="M11 6v5l3 2" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M7 16.5c1 1.2 2.4 2 4 2s3-.8 4-2" stroke="rgba(255,255,255,0.6)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <div class="back-name">aapka</div>
+                <div class="back-sub">SP Rural India Services Pvt. Ltd.</div>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-box"><div class="stat-n">500+</div><div class="stat-l">Villages</div></div>
+              <div class="stat-box"><div class="stat-n">46+</div><div class="stat-l">Hospitals</div></div>
+            </div>
+          </div>
+          <div class="mission">Revolutionizing healthcare access in rural India — connecting villages with doctors, diagnostics &amp; essential health services.</div>
+          <div class="pills">
+            <span class="pill">Hospitalization</span>
+            <span class="pill">Tele Consultation</span>
+            <span class="pill">Pathology Tests</span>
+            <span class="pill">Medicine Delivery</span>
+            <span class="pill">Smart Health Card</span>
+            <span class="pill">Radiology</span>
+            <span class="pill">Insurance</span>
+            <span class="pill">Gram Mitra Network</span>
+          </div>
+          <div class="back-footer">
+            <div class="footer-links">
+              <a href="https://www.aapka.co.in" class="fl" target="_blank">
+                <svg viewBox="0 0 14 14"><path d="M7 1a6 6 0 100 12A6 6 0 007 1zM1 7h12M7 1c-2 2-3 3.5-3 6s1 4 3 6M7 1c2 2 3 3.5 3 6s-1 4-3 6"/></svg>
+                www.aapka.co.in
+              </a>
+              <div class="fl">
+                <svg viewBox="0 0 14 14"><path d="M7 1l1.5 3 3.5.5-2.5 2.5.5 3.5L7 9 3.5 10.5l.5-3.5L1.5 4.5 5 4z"/></svg>
+                FICCI Finalist · IIM Kashipur Runner-up
+              </div>
+              <div class="fl">
+                <svg viewBox="0 0 14 14"><path d="M2 2h10v10H2zM5 2v10M2 5h10"/></svg>
+                201 Convention Centre, JNU, New Delhi 110067
+              </div>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.kapp.smartgram" class="app-badge" target="_blank">
+              <svg viewBox="0 0 20 20"><path d="M4 2l12 8-12 8V2z"/></svg>
+              Download App
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btns-row">
+    <button class="flip-btn" onclick="document.getElementById('card').classList.toggle('flipped')">
+      <svg viewBox="0 0 14 14"><path d="M1 7h12M9 3l4 4-4 4"/></svg>
+      Flip card
+    </button>
+    <a class="save-btn" href="#download-section" onclick="document.getElementById('dl-section').scrollIntoView({behavior:'smooth'});return false">
+      <svg viewBox="0 0 14 14"><path d="M7 1v8M4 6l3 3 3-3M2 11h10"/></svg>
+      Save to phone
+    </a>
+  </div>
+
+  <!-- Download Section -->
+  <div class="download-section" id="dl-section">
+    <div class="dl-header">
+      <div class="dl-icon">
+        <svg viewBox="0 0 18 18"><path d="M9 1v10M5 7l4 4 4-4M2 14h14"/></svg>
+      </div>
+      <div>
+        <div class="dl-title">Save this contact</div>
+        <div class="dl-sub">Add Prabal's details to your phone</div>
+      </div>
+    </div>
+    <div class="dl-desc">Save Prabal's contact card directly to your phone. One tap — name, number, email, and website all added instantly.</div>
+
+    <div class="dl-steps">
+      <div class="dl-step">
+        <div class="step-num">1</div>
+        <span>Tap <strong>"Save Contact (.vcf)"</strong> below</span>
+      </div>
+      <div class="dl-step">
+        <div class="step-num">2</div>
+        <span>Your phone will ask to open or save the file — tap <strong>Open / Allow</strong></span>
+      </div>
+      <div class="dl-step">
+        <div class="step-num">3</div>
+        <span>Contact is added to your phonebook automatically ✓</span>
+      </div>
+    </div>
+
+    <a class="dl-btn" id="vcf-btn" href="#" onclick="downloadVCF();return false">
+      <svg viewBox="0 0 18 18"><path d="M9 2v9M5 8l4 4 4-4M2 14h14"/></svg>
+      Save Contact (.vcf)
+    </a>
+
+    <div class="alt-dl">
+      <a class="alt-btn" href="https://www.aapka.co.in" target="_blank">
+        <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6"/><path d="M1 7h12M7 1c-2 2-3 3.5-3 6s1 4 3 6M7 1c2 2 3 3.5 3 6s-1 4-3 6"/></svg>
+        Visit Website
+      </a>
+      <a class="alt-btn" href="https://play.google.com/store/apps/details?id=com.kapp.smartgram" target="_blank">
+        <svg viewBox="0 0 14 14"><path d="M3 1l8 6-8 6V1z"/></svg>
+        Download App
+      </a>
+      <a class="alt-btn" href="tel:+919667033044">
+        <svg viewBox="0 0 14 14"><path d="M2.5 1.5a1 1 0 011-.5h1a1 1 0 011 1v1a1 1 0 01-1 1H4a7 7 0 005 5v-.5a1 1 0 011-1h1a1 1 0 011 1v1a1 1 0 01-1 1H11c-5 0-9-4-8.5-8.5z"/></svg>
+        Call Now
+      </a>
+    </div>
+
+    <div class="dl-note">Works on iPhone &amp; Android · No app needed · Contact saves directly to phonebook</div>
+  </div>
+
+  <div class="page-footer">
+    Digital card · <a href="https://www.aapka.co.in" target="_blank">aapka.co.in</a>
+  </div>
+</div>
+
+<script>
+function downloadVCF() {
+  const vcf = `BEGIN:VCARD
+VERSION:3.0
+FN:Prabal Pratap Singh
+N:Singh;Prabal Pratap;;;
+ORG:Aapka (SP Rural India Services Pvt. Ltd.)
+TITLE:Founder & CEO
+TEL;TYPE=CELL:+919667033044
+EMAIL:Info@Aapka.co.in
+URL:https://www.aapka.co.in
+ADR;TYPE=WORK:;;201 Convention Centre, JNU;New Delhi;;110067;India
+NOTE:India's Healthcare Companion — Revolutionizing healthcare access in rural India. Swati Rai Award Winner, Sankalp Bharat ₹10L. FICCI Finalist. IIM Kashipur Runner-up.
+END:VCARD`;
+
+  const blob = new Blob([vcf], { type: 'text/vcard' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Prabal_Pratap_Singh_Aapka.vcf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  // Visual feedback
+  const btn = document.getElementById('vcf-btn');
+  btn.innerHTML = `<svg viewBox="0 0 18 18" style="stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;width:18px;height:18px"><path d="M3 9l4 4 8-8"/></svg> Contact Saved!`;
+  btn.style.background = '#1fc87c';
+  setTimeout(() => {
+    btn.innerHTML = `<svg viewBox="0 0 18 18" style="stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;width:18px;height:18px"><path d="M9 2v9M5 8l4 4 4-4M2 14h14"/></svg> Save Contact (.vcf)`;
+    btn.style.background = '#0A5C3F';
+  }, 3000);
+}
+</script>
+</body>
+</html>
